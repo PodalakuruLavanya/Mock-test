@@ -1,0 +1,124 @@
+// quiz.js
+const questions = [
+  {
+    question: "What is the main idea of the passage?",
+    options: [
+      "Jude's job as a bird-scarer",
+      "The farmer's cruelty towards birds",
+      "Jude's empathy and connection with the birds",
+      "The importance of feeding wild animals"
+    ],
+    answer: 2
+  },
+  {
+    question: "In the context of the passage, what does 'pensioners' most likely mean?",
+    options: ["Elderly people", "Dependents", "Retirees", "Prisoners"],
+    answer: 1
+  },
+  {
+    question: "What does the phrase 'a magic thread of fellow-feeling' suggest?",
+    options: [
+      "He sees them as magical creatures",
+      "He feels a strong connection to them",
+      "He wants to capture them with a thread",
+      "He believes they have supernatural powers"
+    ],
+    answer: 1
+  },
+  {
+    question: "What is the main idea of the Lowood passage?",
+    options: [
+      "Jane's fond memories of Gateshead",
+      "Jane's feelings about her new life at Lowood",
+      "The physical description of Lowood Institution",
+      "The importance of education for girls"
+    ],
+    answer: 1
+  },
+  {
+    question: "In the phrase 'charitable establishment,' what does 'charitable' imply?",
+    options: ["Expensive", "Funded by donations or for benevolent purposes", "Religious", "Government-run"],
+    answer: 1
+  },
+  {
+    question: "What is the central argument of the economic passage?",
+    options: [
+      "Economic behaviour is solely determined by rational decision-making.",
+      "Financial institutions are the primary drivers of economic mobility.",
+      "Government policies are ineffective in addressing economic inequality.",
+      "Social norms play a crucial role in shaping economic decisions."
+    ],
+    answer: 3
+  },
+  {
+    question: "Why do policymakers often fail?",
+    options: [
+      "Do not provide enough financial aid",
+      "Focus too much on social structures",
+      "Assume decisions are purely financial",
+      "Rely too heavily on informal networks"
+    ],
+    answer: 2
+  },
+  {
+    question: "What is the tone of the passage?",
+    options: [
+      "Analytical and informative",
+      "Argumentative and confrontational",
+      "Optimistic and celebratory",
+      "Personal and anecdotal"
+    ],
+    answer: 0
+  },
+  {
+    question: "The ancient temple evoked a sense of the ___ and ___",
+    options: [
+      "(i) tangible, (ii) polemical",
+      "(i) sublime, (ii) numinous",
+      "(i) cerebral, (ii) bulwark",
+      "(i) metaphysical, (ii) persecution"
+    ],
+    answer: 1
+  },
+  {
+    question: "Which is NOT a best practice in essay writing?",
+    options: [
+      "Using appropriate transition words",
+      "Jumping between unrelated ideas to show creativity",
+      "Clearly structuring the essay",
+      "Supporting arguments with evidence"
+    ],
+    answer: 1
+  }
+];
+
+function loadQuiz() {
+  const form = document.getElementById("quizForm");
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<p><strong>Q${i + 1}:</strong> ${q.question}</p>`;
+    q.options.forEach((opt, j) => {
+      div.innerHTML += `
+        <div class="options">
+          <label>
+            <input type="radio" name="q${i}" value="${j}"> ${opt}
+          </label>
+        </div>`;
+    });
+    form.appendChild(div);
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (selected && parseInt(selected.value) === q.answer) {
+      score++;
+    }
+  });
+  document.getElementById("result").innerHTML = `<h2>Your Score: ${score}/${questions.length}</h2>`;
+}
+
+window.onload = loadQuiz;
